@@ -1,0 +1,118 @@
+PROJECT SETUP & RUN INSTRUCTIONS
+================================
+
+This repository contains a full-stack project with:
+- Frontend (React / MERN)
+- Backend services (FastAPI + Node.js)
+- Supporting NLP and stock prediction models
+
+--------------------------------------------------
+1. SERVICES TO RUN
+--------------------------------------------------
+
+You need to run THREE separate services, each in its own terminal.
+
+1) Frontend (fingptfrontend)
+--------------------------------
+Command:
+    npm run dev
+
+Description:
+- Runs the frontend UI
+- Ensure Node.js and npm are installed
+
+--------------------------------------------------
+
+2) FastAPI Backend (FinNLP Backend)
+-----------------------------------
+Command:
+    python -m uvicorn main:app --reload
+
+Description:
+- Runs the NLP backend service
+- Requires Python and dependencies installed
+- Uses FastAPI with Uvicorn
+
+--------------------------------------------------
+
+3) Node Backend (FinGPT Backend - MERN)
+--------------------------------------
+Command:
+    node index.js
+
+Description:
+- Runs the Node.js backend
+- Connects to MongoDB
+- Uses environment variables from `.env`
+
+--------------------------------------------------
+2. ENVIRONMENT VARIABLES (IMPORTANT)
+--------------------------------------------------
+
+The backend contains a `.env` file with the following variables:
+
+    MONGODB_URI="mongodb+srv://ksujanagupta:YAeRVYHU0mrBBnse@cluster0.rsf4s.mongodb.net/FinGPT"
+    GEMINI_API_KEY="AIzaSyBAPNIEGC448ZF933C_ALlIWJAVPak_9C8"
+    GEMINI_MODEL_NAME="gemini-2.5-flash"
+
+NOTE:
+- API tokens may expire or be revoked
+- If you face authentication errors, regenerate the tokens
+
+--------------------------------------------------
+3. DATASET REQUIREMENT
+--------------------------------------------------
+
+StockNet Dataset:
+- If the `stocknet-dataset` folder is NOT present,
+  clone it manually and place it inside the `FinNLP` folder.
+
+This dataset is required for:
+- Stock-related NLP tasks
+- Model experiments and data pipelines
+
+--------------------------------------------------
+4. COMMON ERRORS & TROUBLESHOOTING
+--------------------------------------------------
+
+Most errors occur due to:
+
+- Missing dependencies
+- Incomplete installations
+- Incorrect Python or Node versions
+
+Recommended fixes:
+- Run `npm install` in frontend and Node backend folders
+- Install Python requirements using `pip install -r requirements.txt`
+- Ensure virtual environments are activated (if used)
+
+Other possible issues:
+- API token errors (Gemini / external services)
+- Dataset path issues
+
+--------------------------------------------------
+5. PROJECT STRUCTURE REFERENCE
+--------------------------------------------------
+
+A file named `structure.txt` is included in the repository.
+
+Purpose:
+- Contains the FULL directory structure
+- Reflects the exact structure used when the project was running successfully
+- Useful for debugging missing files or folders
+
+If in doubt:
+→ Refer to `structure.txt`
+
+--------------------------------------------------
+6. ADDITIONAL INFORMATION
+--------------------------------------------------
+
+- Milestone PPTs are included for reference
+- Multiple stock prediction models are present
+- Some models were experimented with but not fully integrated
+- These models are kept for research and future extensions
+
+--------------------------------------------------
+END OF DOCUMENT
+--------------------------------------------------
